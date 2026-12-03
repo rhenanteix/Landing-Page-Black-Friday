@@ -156,3 +156,17 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
+# Angular
+/.angular/
+
+# Dependencies
+/node_modules/
+
+# Build
+/dist/
+/out-tsc/
+
+# Firebase
+/.firebase/
+firebase-debug.log
+firebase-debug.*.log
