@@ -15,7 +15,7 @@ import {
 } from './campaign-repository.service';
 
 import {
-    CAMPAING,
+    CAMPAIGN,
     JourneyStep,
     Registration,
     RegistrationInput,
@@ -68,7 +68,7 @@ export class JourneyService {
 
     readonly ctaSuccess = signal(false);
 
-    readonly coupon = CAMPAING.coupon;
+    readonly coupon = CAMPAIGN.coupon;
 
     readonly step = computed<JourneyStep>(() => {
         if (!this.ready()) {
@@ -77,7 +77,7 @@ export class JourneyService {
 
         const registration = this.registration();
 
-        if (registration?.couponReleseadAt) {
+        if (registration?.couponReleasedAt) {
             return 'coupon';
         }
 
@@ -94,7 +94,7 @@ export class JourneyService {
         const registration = this.registration();
 
         if (!registration) {
-            return CAMPAING.queueDurationMs / 1000;
+            return CAMPAIGN.queueDurationMs / 1000;
         }
 
         return getRemainingSeconds(
@@ -108,7 +108,7 @@ export class JourneyService {
     );
 
     readonly progress = computed(() => {
-        const total = CAMPAING.queueDurationMs / 1000;
+        const total = CAMPAIGN.queueDurationMs / 1000;
 
         return ((total - this.remainingSeconds()) / total) * 100;
     });
@@ -194,7 +194,8 @@ export class JourneyService {
             this.unsubscribe = this.repository.watch(
                 this.uid,
                 (value) => this.applyRegistration(value),
-                () => {
+                (error) => {
+                    console.error('[Journey] Erro no listener:', error)
                     this.errorState.set(
                         'Não foi possível sincronizar os dados.',
                     );
@@ -202,7 +203,8 @@ export class JourneyService {
             );
 
             this.ready.set(true);
-        } catch {
+        } catch (error: unknown) {
+            console.error('[Journey] Erro na inicialização:', error)
             this.errorState.set(
                 'Não foi possível conectar à campanha. Tente novamente.',
             );
@@ -227,25 +229,57 @@ export class JourneyService {
 
     async register(input: RegistrationInput): Promise<void> {
         if (!this.uid || this.busy() || !this.online()) {
+            console.warn('[Journey] Cadastro interrompido', {
+                hasUid: !!this.uid,
+                busy: this.busy(),
+                online: this.online(),
+            });
+
             return;
         }
 
         this.busyState.set(true);
-
         this.errorState.set(null);
 
+        let stage = 'register';
+
         try {
+            console.log('[Journey] Iniciando cadastro');
+            console.log('[Journey] UID:', this.uid);
+
+            // Etapa 1: Gravar o cadastro.
             await this.repository.register(this.uid, input);
+
+            console.log('[Journey] Cadastro gravado com sucesso');
+
+            // Etapa 2: Buscar o cadastro.
+            stage = 'find';
 
             const registration = await this.repository.find(
                 this.uid,
             );
 
+            console.log('[Journey] Documento encontrado:', !!registration);
+
+            // Etapa 3: Atualizar o estado.
+            stage = 'applyRegistration';
+
             this.applyRegistration(registration);
-        } catch {
+
+        } catch (error: unknown) {
+
+            console.error('[Journey] Etapa com erro:', stage);
+            console.error('[Journey] Erro completo:', error);
+
+            if (error instanceof Error) {
+                console.error('[Journey] Mensagem:', error.message);
+                console.error('[Journey] Stack:', error.stack);
+            }
+
             this.errorState.set(
                 'Não foi possível concluir o cadastro. Tente novamente.',
             );
+
         } finally {
             this.busyState.set(false);
         }
@@ -258,7 +292,7 @@ export class JourneyService {
 
         this.now.set(Date.now());
 
-        if (registration?.couponReleseadAt) {
+        if (registration?.couponReleasedAt) {
             this.errorState.set(null);
         }
     }
@@ -297,7 +331,7 @@ export class JourneyService {
         this.errorState.set(null);
 
         try {
-            await this.repository.realeaseCoupon(this.uid);
+            await this.repository.releaseCoupon(this.uid);
 
             const registration = await this.repository.find(
                 this.uid,

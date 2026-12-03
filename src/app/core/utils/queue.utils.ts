@@ -1,9 +1,9 @@
-import { CAMPAING } from "../models/campaign.model";
+import { CAMPAIGN } from "../models/campaign.model";
 
 export function getQueueEndTime(
     createdAtMs: number,
 ): number {
-    return createdAtMs + CAMPAING.queueDurationMs;
+    return createdAtMs + CAMPAIGN.queueDurationMs;
 }
 
 export function getRemainingSeconds(
@@ -14,7 +14,7 @@ export function getRemainingSeconds(
 
 
     return Math.min(
-        CAMPAING.queueDurationMs / 1000,
+        CAMPAIGN.queueDurationMs / 1000,
         Math.max(
             0,
             Math.ceil((endTime - nowMs) / 1000)

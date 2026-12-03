@@ -1,4 +1,5 @@
-import { Service, Inject, Injectable, inject } from '@angular/core';
+
+import { Injectable, inject } from '@angular/core';
 
 import {
     doc,
@@ -6,22 +7,20 @@ import {
     onSnapshot,
     runTransaction,
     serverTimestamp,
-    Unsubscribe
+    type Unsubscribe,
 } from 'firebase/firestore';
 
-import { FirebaseService } from './firebase.service'
+import { FirebaseService } from './firebase.service';
 
 import {
-    CAMPAING,
+    CAMPAIGN,
     Registration,
-    RegistrationInput
-} from '../models/campaign.model'
-
+    RegistrationInput,
+} from '../models/campaign.model';
 
 @Injectable({
-    providedIn: 'root'
+    providedIn: 'root',
 })
-
 export class CampaignRepositoryService {
     private readonly firebase = inject(FirebaseService);
 
@@ -29,7 +28,7 @@ export class CampaignRepositoryService {
         return doc(
             this.firebase.firestore,
             'campaigns',
-            CAMPAING.id,
+            CAMPAIGN.id,
             'registrations',
             uid,
         );
@@ -42,32 +41,33 @@ export class CampaignRepositoryService {
 
         return snapshot.exists()
             ? (snapshot.data() as Registration)
-            : null
+            : null;
     }
 
-    async register(uid: string, input: RegistrationInput): Promise<void> {
+    async register(
+        uid: string,
+        input: RegistrationInput,
+    ): Promise<void> {
         const reference = this.registrationRef(uid);
 
+        const data = {
+            name: input.name.trim(),
+            email: input.email.trim().toLowerCase(),
+            restaurant: input.restaurant.trim(),
+            createdAt: serverTimestamp(),
+            couponReleasedAt: null,
+            ctaClickedAt: null,
+        };
 
-        await runTransaction(this.firebase.firestore, async (transaction) => {
-            const snapshot = await transaction.get(reference)
-            if (snapshot.exists()) {
-                return;
-            }
-
-            transaction.set(reference, {
-                name: input.name.trim(),
-                email: input.email.trim().toLocaleLowerCase,
-                restaurant: input.restaurant.trim(),
-                couponReleasedAt: null,
-                ctaClickedAt: null,
-            });
-        },
-        );
-    }
-
-    async realeaseCoupon(uid: string): Promise<void> {
-        const reference = this.registrationRef(uid);
+        console.log('[Repository] Validação do cadastro:', {
+            campaign: CAMPAIGN.id,
+            fields: Object.keys(data),
+            nameLength: data.name.length,
+            emailValid: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(
+                data.email,
+            ),
+            restaurantLength: data.restaurant.length,
+        });
 
         await runTransaction(
             this.firebase.firestore,
@@ -75,20 +75,40 @@ export class CampaignRepositoryService {
                 const snapshot = await transaction.get(reference);
 
                 if (snapshot.exists()) {
+                    return;
+                }
+
+                transaction.set(reference, data);
+            },
+        );
+
+        console.log('[Repository] Cadastro confirmado');
+    }
+
+    async releaseCoupon(uid: string): Promise<void> {
+        const reference = this.registrationRef(uid);
+
+        await runTransaction(
+            this.firebase.firestore,
+            async (transaction) => {
+                const snapshot = await transaction.get(reference);
+
+                if (!snapshot.exists()) {
                     throw new Error('Cadastro não encontrado');
                 }
 
-                const registration = snapshot.data() as Registration;
+                const registration =
+                    snapshot.data() as Registration;
 
-                if (registration.couponReleseadAt) {
+                if (registration.couponReleasedAt) {
                     return;
                 }
 
                 transaction.update(reference, {
-                    couponReleseadAt: serverTimestamp(),
-                })
-            }
-        )
+                    couponReleasedAt: serverTimestamp(),
+                });
+            },
+        );
     }
 
     async registerCtaClick(uid: string): Promise<void> {
@@ -97,26 +117,26 @@ export class CampaignRepositoryService {
         await runTransaction(
             this.firebase.firestore,
             async (transaction) => {
-                const snapshot = await transaction.get(reference)
+                const snapshot = await transaction.get(reference);
 
-                if (snapshot.exists()) {
+                if (!snapshot.exists()) {
                     throw new Error('Cadastro não encontrado');
                 }
 
-                const registration = snapshot.data() as Registration;
+                const registration =
+                    snapshot.data() as Registration;
 
+                if (!registration.couponReleasedAt) {
+                    throw new Error('Cupom ainda não liberado');
+                }
 
-                if (
-                    !registration.couponReleseadAt ||
-                    registration.ctaClickedAt
-                ) {
+                if (registration.ctaClickedAt) {
                     return;
                 }
 
                 transaction.update(reference, {
                     ctaClickedAt: serverTimestamp(),
                 });
-
             },
         );
     }
@@ -128,7 +148,9 @@ export class CampaignRepositoryService {
     ): Unsubscribe {
         return onSnapshot(
             this.registrationRef(uid),
-            { includeMetadataChanges: true },
+            {
+                includeMetadataChanges: true,
+            },
             (snapshot) => {
                 if (
                     snapshot.metadata.hasPendingWrites ||
@@ -137,10 +159,20 @@ export class CampaignRepositoryService {
                     return;
                 }
 
-                onChange(snapshot.exists() ? (snapshot.data() as Registration) : null,);
-            },
-            onError
-        )
-    }
+                const registration = snapshot.exists()
+                    ? (snapshot.data() as Registration)
+                    : null;
 
+                onChange(registration);
+            },
+            (error) => {
+                console.error(
+                    '[Repository] Erro de sincronização:',
+                    error,
+                );
+
+                onError(error);
+            },
+        );
+    }
 }

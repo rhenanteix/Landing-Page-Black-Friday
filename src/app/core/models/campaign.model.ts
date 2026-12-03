@@ -15,12 +15,13 @@ export interface RegistrationInput {
 }
 
 export interface Registration extends RegistrationInput {
+
     createdAt: Timestamp;
-    couponReleseadAt: Timestamp | null;
+    couponReleasedAt: Timestamp | null;
     ctaClickedAt: Timestamp | null;
 }
 
-export const CAMPAING = {
+export const CAMPAIGN = {
     id: 'black-friday-2026',
     queueDurationMs: 120_000,
     coupon: 'DATABITEBF2026',
