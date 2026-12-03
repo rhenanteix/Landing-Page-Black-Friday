@@ -11,7 +11,6 @@ import { environment } from '../../../environments/environment';
     providedIn: 'root'
 })
 
-@Service()
 export class FirebaseService {
     private readonly app = getApps().length
         ? getApp()

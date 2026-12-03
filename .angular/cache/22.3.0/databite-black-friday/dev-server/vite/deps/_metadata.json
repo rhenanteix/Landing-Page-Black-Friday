@@ -1,35 +1,63 @@
 {
-  "hash": "80f7dd94",
-  "configHash": "d7827766",
-  "lockfileHash": "81527684",
-  "browserHash": "e9ba17a4",
+  "hash": "dc5d9e65",
+  "configHash": "31266148",
+  "lockfileHash": "d8c8e147",
+  "browserHash": "25ec7d99",
   "optimized": {
     "@angular/core": {
       "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "c96cbcc2",
+      "fileHash": "414fe6a0",
+      "needsInterop": false
+    },
+    "@angular/fire/app": {
+      "src": "../../../../../../../node_modules/@angular/fire/fesm2022/angular-fire-app.mjs",
+      "file": "@angular_fire_app.js",
+      "fileHash": "175eda9c",
+      "needsInterop": false
+    },
+    "@angular/fire/firestore": {
+      "src": "../../../../../../../node_modules/@angular/fire/fesm2022/angular-fire-firestore.mjs",
+      "file": "@angular_fire_firestore.js",
+      "fileHash": "ec06e175",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "9f0552eb",
+      "fileHash": "fa1f0823",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "ed2bfbfe",
+      "fileHash": "fe45f853",
       "needsInterop": false
     }
   },
   "chunks": {
-    "core-CIHwh6w0": {
-      "file": "core-CIHwh6w0.js",
+    "angular-fire-app-C6WkS8Zz": {
+      "file": "angular-fire-app-C6WkS8Zz.js",
       "isDynamicEntry": false
     },
-    "platform-browser-KamHlGAv": {
-      "file": "platform-browser-KamHlGAv.js",
+    "common-C5rIfzwQ": {
+      "file": "common-C5rIfzwQ.js",
+      "isDynamicEntry": false
+    },
+    "core-CvTODF8L": {
+      "file": "core-CvTODF8L.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-Cs7ta0zM": {
+      "file": "platform-browser-Cs7ta0zM.js",
+      "isDynamicEntry": false
+    },
+    "startWith-CaaI-HiL": {
+      "file": "startWith-CaaI-HiL.js",
+      "isDynamicEntry": false
+    },
+    "switchMap-Y9Sez2kj": {
+      "file": "switchMap-Y9Sez2kj.js",
       "isDynamicEntry": false
     }
   }
