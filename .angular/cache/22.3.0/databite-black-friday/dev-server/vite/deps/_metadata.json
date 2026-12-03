@@ -1,63 +1,115 @@
 {
-  "hash": "dc5d9e65",
-  "configHash": "31266148",
+  "hash": "637a4ef2",
+  "configHash": "b4953695",
   "lockfileHash": "d8c8e147",
-  "browserHash": "25ec7d99",
+  "browserHash": "c4c6dcee",
   "optimized": {
     "@angular/core": {
       "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "414fe6a0",
+      "fileHash": "41a939a1",
       "needsInterop": false
     },
     "@angular/fire/app": {
       "src": "../../../../../../../node_modules/@angular/fire/fesm2022/angular-fire-app.mjs",
       "file": "@angular_fire_app.js",
-      "fileHash": "175eda9c",
+      "fileHash": "b016b346",
       "needsInterop": false
     },
     "@angular/fire/firestore": {
       "src": "../../../../../../../node_modules/@angular/fire/fesm2022/angular-fire-firestore.mjs",
       "file": "@angular_fire_firestore.js",
-      "fileHash": "ec06e175",
+      "fileHash": "d98580f2",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "4ffb84b4",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "fa1f0823",
+      "fileHash": "26632d6e",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "fe45f853",
+      "fileHash": "5da00e08",
+      "needsInterop": false
+    },
+    "firebase/app": {
+      "src": "../../../../../../../node_modules/firebase/app/dist/esm/index.esm.js",
+      "file": "firebase_app.js",
+      "fileHash": "7964fa07",
+      "needsInterop": false
+    },
+    "firebase/auth": {
+      "src": "../../../../../../../node_modules/firebase/auth/dist/esm/index.esm.js",
+      "file": "firebase_auth.js",
+      "fileHash": "a33ee586",
+      "needsInterop": false
+    },
+    "firebase/firestore": {
+      "src": "../../../../../../../node_modules/firebase/firestore/dist/esm/index.esm.js",
+      "file": "firebase_firestore.js",
+      "fileHash": "62ab54b1",
       "needsInterop": false
     }
   },
   "chunks": {
-    "angular-fire-app-C6WkS8Zz": {
-      "file": "angular-fire-app-C6WkS8Zz.js",
+    "angular-fire-app-CxlwQLg-": {
+      "file": "angular-fire-app-CxlwQLg-.js",
       "isDynamicEntry": false
     },
-    "common-C5rIfzwQ": {
-      "file": "common-C5rIfzwQ.js",
+    "args-ByxvTKyv": {
+      "file": "args-ByxvTKyv.js",
       "isDynamicEntry": false
     },
-    "core-CvTODF8L": {
-      "file": "core-CvTODF8L.js",
+    "common-DxSYDuLr": {
+      "file": "common-DxSYDuLr.js",
       "isDynamicEntry": false
     },
-    "platform-browser-Cs7ta0zM": {
-      "file": "platform-browser-Cs7ta0zM.js",
+    "concatMap-CiarXav0": {
+      "file": "concatMap-CiarXav0.js",
       "isDynamicEntry": false
     },
-    "startWith-CaaI-HiL": {
-      "file": "startWith-CaaI-HiL.js",
+    "core-C0HfM10p": {
+      "file": "core-C0HfM10p.js",
       "isDynamicEntry": false
     },
-    "switchMap-Y9Sez2kj": {
-      "file": "switchMap-Y9Sez2kj.js",
+    "createObject-CUY3_BdK": {
+      "file": "createObject-CUY3_BdK.js",
+      "isDynamicEntry": false
+    },
+    "index.esm-BL0jVyj1": {
+      "file": "index.esm-BL0jVyj1.js",
+      "isDynamicEntry": false
+    },
+    "index.esm-C6GolRad": {
+      "file": "index.esm-C6GolRad.js",
+      "isDynamicEntry": false
+    },
+    "index.esm-D-xGroZ2": {
+      "file": "index.esm-D-xGroZ2.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-BDzkXb1a": {
+      "file": "platform-browser-BDzkXb1a.js",
+      "isDynamicEntry": false
+    },
+    "startWith-Dbu6yOkB": {
+      "file": "startWith-Dbu6yOkB.js",
+      "isDynamicEntry": false
+    },
+    "switchMap-Ex8HF5mu": {
+      "file": "switchMap-Ex8HF5mu.js",
+      "isDynamicEntry": false
+    },
+    "tslib.es6-B7JCRBgO": {
+      "file": "tslib.es6-B7JCRBgO.js",
       "isDynamicEntry": false
     }
   }

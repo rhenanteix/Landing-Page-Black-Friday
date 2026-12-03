@@ -1,4 +1,3 @@
-import { Service } from '@angular/core';
 import { Injectable } from '@angular/core';
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously } from 'firebase/auth';
@@ -29,6 +28,7 @@ export class FirebaseService {
         }
 
         const credential = await signInAnonymously(this.auth);
+        console.log(credential, 'Rhenan')
 
         return credential.user.uid;
     }

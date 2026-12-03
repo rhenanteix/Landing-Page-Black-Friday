@@ -1,15 +1,6 @@
-import { Gl as createOperatorSubscriber, Kl as operate, nu as isFunction } from "./core-CvTODF8L.js";
-import { T as isScheduler, b as from, w as innerFrom } from "./common-C5rIfzwQ.js";
-// node_modules/rxjs/dist/esm5/internal/util/args.js
-function last(arr) {
-	return arr[arr.length - 1];
-}
-function popResultSelector(args) {
-	return isFunction(last(args)) ? args.pop() : void 0;
-}
-function popScheduler(args) {
-	return isScheduler(last(args)) ? args.pop() : void 0;
-}
+import { Gl as createOperatorSubscriber, Kl as operate } from "./core-C0HfM10p.js";
+import { S as innerFrom, v as from } from "./common-DxSYDuLr.js";
+import { n as popScheduler } from "./args-ByxvTKyv.js";
 // node_modules/rxjs/dist/esm5/internal/observable/of.js
 function of() {
 	var args = [];
@@ -51,4 +42,4 @@ function switchMap(project, resultSelector) {
 		}));
 	});
 }
-export { popScheduler as a, popResultSelector as i, filter as n, of as r, switchMap as t };
+export { filter as n, of as r, switchMap as t };

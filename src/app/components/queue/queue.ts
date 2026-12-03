@@ -9,7 +9,7 @@ import { Component, ChangeDetectionStrategy, input, output } from '@angular/core
 
 export class Queue {
   readonly time = input.required<string>();
-  readonly progress = input.required<string>();
+  readonly progress = input.required<number>();
   readonly busy = input(false);
   readonly canRetry = input(false);
   readonly retry = output<void>();
