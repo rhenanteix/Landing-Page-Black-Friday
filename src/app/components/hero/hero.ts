@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy, output } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-hero',
-  styleUrl: './hero.css',
-  templateUrl: './hero.html',
+  standalone: true,
+  templateUrl: 'hero.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Hero {}
+
+export class Hero {
+
+  readonly redeem = output<void>();
+}
