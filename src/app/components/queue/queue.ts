@@ -1,9 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, output } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-queue',
-  styleUrl: './queue.css',
+  standalone: true,
   templateUrl: './queue.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Queue {}
+
+export class Queue {
+  readonly time = input.required<string>();
+  readonly progress = input.required<string>();
+  readonly busy = input(false);
+  readonly canRetry = input(false);
+  readonly retry = output<void>();
+}
