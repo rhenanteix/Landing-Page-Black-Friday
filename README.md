@@ -7,8 +7,8 @@ https://www.loom.com/share/541f728b91634786bd9bfcd55735be7b
 
 ## Demonstração
 
-- Aplicação: [INSERIR_URL_DO_GITHUB]https://chat-2bb83.firebaseapp.com
-- Repositório: [INSERIR_URL_DO_GITHUB](https://github.com/rhenanteix/Landing-Page-Black-Friday)
+- Aplicação: [URL] (https://chat-2bb83.firebaseapp.com)
+- Repositório: [Github](https://github.com/rhenanteix/Landing-Page-Black-Friday)
 
 ## Objetivo
 
