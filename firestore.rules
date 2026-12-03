@@ -2,6 +2,107 @@ rules_version='2'
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid;
+    }
+
+    function validRegistration() {
+      let data = request.resource.data;
+
+      return data.keys().hasAll([
+        'name',
+        'email',
+        'restaurant',
+        'createdAt',
+        'couponReleasedAt',
+        'ctaClickedAt'
+      ])
+
+      && data.keys().hasOnly([
+        'name',
+        'email',
+        'restaurant',
+        'createdAt',
+        'couponReleasedAt',
+        'ctaClickedAt'
+      ])
+
+      && data.name is string
+      && data.name.size() >= 2
+      && data.name.size() <= 100
+
+      && data.email is string
+      && data.email.size() <= 254
+      && data.email.matches(
+        '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'
+      )
+
+      && data.restaurant is string
+      && data.restaurant.size() >= 2
+      && data.restaurant.size() <= 150
+
+      && data.createdAt == request.time
+
+      && data.couponReleasedAt == null
+      && data.ctaClickedAt == null;
+    }
+
+    function validCouponRelease() {
+      return request.resource.data
+        .diff(resource.data)
+        .affectedKeys()
+        .hasOnly(['couponReleasedAt'])
+
+        && resource.data.couponReleasedAt == null
+
+        && request.resource.data.couponReleasedAt
+          == request.time
+
+        && request.time >=
+          resource.data.createdAt
+          + duration.value(2, 'm');
+    }
+
+    function validCtaClick() {
+      return request.resource.data
+        .diff(resource.data)
+        .affectedKeys()
+        .hasOnly(['ctaClickedAt'])
+
+        && resource.data.couponReleasedAt is timestamp
+
+        && resource.data.ctaClickedAt == null
+
+        && request.resource.data.ctaClickedAt
+          == request.time;
+    }
+
+    match /campaigns/{campaignId}/registrations/{uid} {
+
+      // A campanha é limitada ao escopo deste desafio.
+      allow get: if isOwner(uid)
+        && campaignId == 'black-friday-2026';
+
+      // Não permite listar todos os cadastros.
+      allow list: if false;
+
+      // O visitante só pode criar seu próprio cadastro.
+      allow create: if isOwner(uid)
+        && campaignId == 'black-friday-2026'
+        && validRegistration();
+
+      // Apenas transições específicas podem ser gravadas.
+      allow update: if isOwner(uid)
+        && campaignId == 'black-friday-2026'
+        && (
+          validCouponRelease()
+          || validCtaClick()
+        );
+
+      allow delete: if false;
+    }
+    
     match /{document=**} {
       // This rule allows anyone with your database reference to view, edit,
       // and delete all data in your database. It is useful for getting
